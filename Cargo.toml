@@ -1,0 +1,38 @@
+[package]
+name = "stock-sentinel"
+version = "0.1.0"
+edition = "2021"
+description = "多商家 VPS 库存监听 + 规则自动下单到待付款 + 飞书通知 + Web UI"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["macros", "json"] }
+tower-http = { version = "0.6", features = ["fs", "trace", "cors"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "cookies", "gzip", "brotli", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite", "chrono", "migrate"] }
+chrono = { version = "0.4", features = ["serde"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures-util = "0.3"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "local-time"] }
+regex = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+totp-rs = { version = "5", features = ["otpauth"] }
+base32 = "0.5"
+secrecy = { version = "0.10", features = ["serde"] }
+tracing-appender = "0.2"
+rand = "0.9"
+eventsource-stream = "0.2"
+async-trait = "0.1"
+sha2 = "0.10"
+hmac = "0.12"
+url = "2"
+once_cell = "1"
+clap = { version = "4", features = ["derive"] }
+toml = "0.8"
+time = { version = "0.3", features = ["formatting", "local-offset", "macros"] }
+base64 = "0.22"

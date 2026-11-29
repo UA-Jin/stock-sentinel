@@ -1,0 +1,16 @@
+[Unit]
+Description=Stock Sentinel：多商家库存监听，规则命中后下单到待付款并通知
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/stock-sentinel
+EnvironmentFile=%h/.config/stock-sentinel/env
+Environment=SENTINEL_LISTEN=127.0.0.1:8787
+Environment=SENTINEL_DB=%h/stock-sentinel/data/sentinel.db
+ExecStart=%h/stock-sentinel/target/release/stock-sentinel
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

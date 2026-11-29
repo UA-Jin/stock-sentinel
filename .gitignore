@@ -1,0 +1,25 @@
+# 编译产物（2G+）
+/target/
+
+# 运行时数据：库里有加密后的账号凭据、轮询日志，不属于代码
+/data/
+*.db
+*.db-wal
+*.db-shm
+
+# 本机的备份目录
+*.bak-*/
+*.orig-backup
+
+# 首轮被否决的 UI 截图（磨砂玻璃版）
+/docs-*.png
+
+# 设计过程稿（初稿 HTML 与样张），正式 UI 在 ui/
+/design-demos/
+
+# 本机环境
+.env
+*.log
+
+# 本机取页脚本（依赖本机 Chrome 桥，不进仓库）
+tools/

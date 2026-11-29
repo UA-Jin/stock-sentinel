@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Sentinel</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="brand">Stock Sentinel<span>库存监听</span></div>
+  <nav id="nav">
+    <a class="on" data-tab="overview">总览</a>
+    <a data-tab="stock">套餐 <i class="n" id="n-stock"></i></a>
+    <a data-tab="targets">监听 <i class="n" id="n-targets"></i></a>
+    <a data-tab="rules">规则</a>
+    <a data-tab="accounts">账号 <i class="n" id="n-accounts"></i></a>
+    <a data-tab="orders">订单 <i class="n" id="n-orders"></i></a>
+    <a data-tab="events">事件 <i class="n" id="n-events"></i></a>
+    <a data-tab="settings">商家与设置</a>
+  </nav>
+  <div class="right">
+    <button class="login" id="btn-login">登录账号</button>
+    <span class="live" id="live"><i></i>实时</span><span class="num" id="clock"></span>
+  </div>
+</header>
+
+<main id="view"></main>
+</div>
+
+<!-- 弹窗：登录账号 -->
+<div class="dlg" id="dlg-login" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="box">
+    <h3 id="dlg-title">登录商家账号</h3>
+    <p class="hint">凭据用本机密钥加密后落库，前端永不回显。只有「已验证」的账号才会被自动下单用到；验证看的是商家那边认不认你是登录用户，不是接口通不通。</p>
+    <label for="lg-m">商家</label>
+    <select id="lg-m"></select>
+    <div id="lg-how" class="steps"></div>
+    <label for="lg-k">Cookie（整串）</label>
+    <textarea id="lg-k" placeholder="cf_clearance=…; whmcsSession=…; …"></textarea>
+    <div class="verify" id="lg-v"></div>
+    <div class="foot"><button type="button" id="lg-close">取消</button><button type="button" id="lg-fetch">从浏览器取登录态</button><button type="button" id="lg-verify">验证</button><button type="button" class="pri" id="lg-save" disabled>保存</button></div>
+  </div>
+</div>
+
+<!-- 通用弹窗（监听/改规则/改商家） -->
+<div class="dlg" id="modal" role="dialog" aria-modal="true"><div class="box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
